@@ -519,3 +519,42 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Match Results Panel ────────────────────────────────────────────────────── */
+.matchesResult {
+  background: rgba(109, 241, 178, 0.07);
+  border: 1px solid rgba(109, 241, 178, 0.25);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-top: 8px;
+}
+
+.matchRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.matchRow:last-child {
+  border-bottom: none;
+}
+
+.matchRow span {
+  color: var(--muted);
+}
+
+.matchRow span:first-child {
+  color: var(--success);
+  font-weight: 700;
+  min-width: 70px;
+}
+
+/* ── Datetime input dark theme fix ─────────────────────────────────────────── */
+input[type="datetime-local"],
+input[type="number"] {
+  color-scheme: dark;
+}

@@ -7,19 +7,19 @@ const API = '/api';
 function App() {
   const [dashboard, setDashboard] = useState(null);
   const [rideForm, setRideForm] = useState({
-    driver_id: '',
+    driver_id: String(Math.floor(Math.random() * 900) + 100),
     origin: { lat: '42.3601', lon: '-71.0589' },
     destination: { lat: '42.3656', lon: '-71.0096' },
-    departure_time: '',
+    departure_time: new Date(Date.now() + 86400000).toISOString().slice(0, 16),
     available_seats: '3',
     price_per_km: '1.2',
   });
 
   const [requestForm, setRequestForm] = useState({
-    passenger_id: '',
-    pickup: { lat: '42.3611', lon: '-71.0570' },
+    passenger_id: String(Math.floor(Math.random() * 900) + 100),
+    pickup: { lat: '42.3601', lon: '-71.0589' },
     dropoff: { lat: '42.3656', lon: '-71.0096' },
-    requested_time: '',
+    requested_time: new Date(Date.now() + 86400000).toISOString().slice(0, 16),
     passengers: '1',
   });
 
@@ -46,10 +46,10 @@ function App() {
   const createRide = async (e) => {
     e.preventDefault();
     const payload = {
-      ...rideForm,
-      driver_id: Number(rideForm.driver_id),
+      driver_id: Number(rideForm.driver_id) || Math.floor(Math.random() * 900) + 100,
       origin: { lat: Number(rideForm.origin.lat), lon: Number(rideForm.origin.lon) },
       destination: { lat: Number(rideForm.destination.lat), lon: Number(rideForm.destination.lon) },
+      departure_time: rideForm.departure_time ? new Date(rideForm.departure_time).toISOString() : new Date(Date.now() + 86400000).toISOString(),
       available_seats: Number(rideForm.available_seats),
       price_per_km: Number(rideForm.price_per_km),
     };
@@ -73,10 +73,10 @@ function App() {
   const createRequest = async (e) => {
     e.preventDefault();
     const payload = {
-      ...requestForm,
-      passenger_id: Number(requestForm.passenger_id),
+      passenger_id: Number(requestForm.passenger_id) || Math.floor(Math.random() * 900) + 100,
       pickup: { lat: Number(requestForm.pickup.lat), lon: Number(requestForm.pickup.lon) },
       dropoff: { lat: Number(requestForm.dropoff.lat), lon: Number(requestForm.dropoff.lon) },
+      requested_time: requestForm.requested_time ? new Date(requestForm.requested_time).toISOString() : new Date(Date.now() + 86400000).toISOString(),
       passengers: Number(requestForm.passengers),
     };
 
@@ -385,6 +385,20 @@ function App() {
           </div>
         </div>
       </div>
+
+      {matches.length > 0 && (
+        <div className="matchesResult">
+          <div className="cardTitle">🎯 Match Results ({matches.length} found)</div>
+          {matches.map((m) => (
+            <div key={m.ride_id} className="matchRow">
+              <span>Ride #{m.ride_id}</span>
+              <span>Driver {m.driver_id}</span>
+              <span>{m.available_seats} seats</span>
+              <button className="primaryButton" style={{padding:'4px 12px',fontSize:'0.8rem'}} onClick={() => { setRideId(String(m.ride_id)); setMessage(`Selected Ride #${m.ride_id}`); }}>Select</button>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="callToActionRow">
         <button className="primaryButton startRouteButton" type="button" onClick={startRoute}>Start Route</button>

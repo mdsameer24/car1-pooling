@@ -81,7 +81,7 @@ export default function Map({ origin, destination, rideId }) {
           const enc = data.routes[0].overview_polyline?.points;
           if (enc) coords = decodePolyline(enc);
         }
-        if (!coords) coords = [[origin.lat, origin.lng], [destination.lat, destination.lng]];
+        if (!coords) coords = [[o.lat, o.lng], [d.lat, d.lng]];
 
         routeLayerRef.current = L.polyline(coords, { color: '#3388ff', weight: 6 }).addTo(mapRef.current);
         mapRef.current.fitBounds(routeLayerRef.current.getBounds(), { padding: [40, 40] });
@@ -119,7 +119,7 @@ export default function Map({ origin, destination, rideId }) {
         }
       })
       .catch(() => {
-        const straight = [[origin.lat, origin.lng], [destination.lat, destination.lng]];
+        const straight = [[o.lat, o.lng], [d.lat, d.lng]];
         routeLayerRef.current = L.polyline(straight, { color: '#3388ff', weight: 4, dashArray: '6 6' }).addTo(mapRef.current);
         mapRef.current.fitBounds(routeLayerRef.current.getBounds(), { padding: [40, 40] });
       });

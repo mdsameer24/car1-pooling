@@ -1,4 +1,4 @@
-﻿import express from 'express';
+import express from 'express';
 import cors from 'cors';
 import RideService from './rideService.js';
 import fetch from 'node-fetch';
@@ -247,7 +247,117 @@ app.get('/api/rides/:rideId/passengers', (req, res) => {
   })) });
 });
 
+// ── DELETE /api/rides/:rideId ─────────────────────────────────────────────────
+// Cancel a ride and mark all boarded passengers as cancelled
+app.delete('/api/rides/:rideId', (req, res) => {
+  const deleted = service.deleteRide(req.params.rideId);
+  if (!deleted) return res.status(404).json({ error: 'Ride not found' });
+  res.json({ deleted: true });
+});
+
+// ── DELETE /api/requests/:requestId ──────────────────────────────────────────
+// Cancel a ride request and restore seats on the ride it was boarded to
+app.delete('/api/requests/:requestId', (req, res) => {
+  const deleted = service.deleteRequest(req.params.requestId);
+  if (!deleted) return res.status(404).json({ error: 'Request not found' });
+  res.json({ deleted: true });
+});
+
+// ── PATCH /api/rides/:rideId ──────────────────────────────────────────────────
+// Update mutable fields: departure_time, available_seats, price_per_km
+app.patch('/api/rides/:rideId', (req, res) => {
+  const updated = service.updateRide(req.params.rideId, req.body || {});
+  if (!updated) return res.status(404).json({ error: 'Ride not found' });
+  res.json(updated);
+});
+
+// ── PATCH /api/requests/:requestId/status ─────────────────────────────────────
+// Set passenger request status: waiting | confirmed | rejected | cancelled
+app.patch('/api/requests/:requestId/status', (req, res) => {
+  const { status } = req.body || {};
+  if (!status) return res.status(400).json({ error: 'status field is required' });
+  try {
+    const result = service.updateRequestStatus(req.params.requestId, status);
+    if (!result) return res.status(404).json({ error: 'Request not found' });
+    res.json(result);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// ── GET /api/rides/:rideId/route ──────────────────────────────────────────────
+// Returns interpolated polyline coordinates for a ride (straight-line fallback)
+app.get('/api/rides/:rideId/route', (req, res) => {
+  const route = service.getRideRoute(req.params.rideId);
+  if (!route) return res.status(404).json({ error: 'Ride not found' });
+  res.json(route);
+});
+
+// ── POST /api/distance ────────────────────────────────────────────────────────
+// Haversine distance + ETA between two lat/lon points
+// Body: { originLat, originLon, destLat, destLon, speed_kmh? }
+app.post('/api/distance', (req, res) => {
+  const { originLat, originLon, destLat, destLon, speed_kmh } = req.body || {};
+  if (originLat == null || originLon == null || destLat == null || destLon == null) {
+    return res.status(400).json({ error: 'originLat, originLon, destLat, destLon are required' });
+  }
+  const result = service.getDistance({
+    originLat: Number(originLat),
+    originLon: Number(originLon),
+    destLat: Number(destLat),
+    destLon: Number(destLon),
+    speed_kmh: speed_kmh ? Number(speed_kmh) : 40,
+  });
+  res.json(result);
+});
+
+// ── POST /api/geocode ─────────────────────────────────────────────────────────
+// Geocode a place name to lat/lon via Google Geocoding API (falls back gracefully)
+app.post('/api/geocode', async (req, res) => {
+  const { address } = req.body || {};
+  if (!address) return res.status(400).json({ error: 'address is required' });
+
+  const apiKey = process.env.GOOGLE_MAPS_API_KEY;
+  if (!apiKey) {
+    return res.json({ address, lat: null, lon: null, note: 'GOOGLE_MAPS_API_KEY not set' });
+  }
+
+  try {
+    const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${apiKey}`;
+    const r = await fetch(url);
+    const data = await r.json();
+    if (data.status === 'OK' && data.results.length > 0) {
+      const loc = data.results[0].geometry.location;
+      return res.json({ address, lat: loc.lat, lon: loc.lng, formatted: data.results[0].formatted_address });
+    }
+    return res.status(404).json({ error: 'Location not found', google_status: data.status });
+  } catch (err) {
+    return res.status(500).json({ error: 'Geocode request failed' });
+  }
+});
+
+// ── GET /api/stats ────────────────────────────────────────────────────────────
+// Platform-wide aggregated statistics
+app.get('/api/stats', (req, res) => {
+  res.json(service.getStats());
+});
+
+// ── GET /api/drivers/:driverId/rides ─────────────────────────────────────────
+// All rides published by a specific driver
+app.get('/api/drivers/:driverId/rides', (req, res) => {
+  const rides = service.getRidesByDriver(req.params.driverId);
+  res.json({ driver_id: req.params.driverId, rides });
+});
+
+// ── GET /api/passengers/:passengerId/requests ─────────────────────────────────
+// All ride requests created by a specific passenger
+app.get('/api/passengers/:passengerId/requests', (req, res) => {
+  const requests = service.getRequestsByPassenger(req.params.passengerId);
+  res.json({ passenger_id: req.params.passengerId, requests });
+});
+
 const port = process.env.PORT || 5000;
 app.listen(port, () => {
   console.log(`Carpool backend running on http://localhost:${port}`);
 });
+
