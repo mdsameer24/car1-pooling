@@ -1,0 +1,521 @@
+:root {
+  color-scheme: dark;
+  --bg: #050a18;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-strong: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f4f7ff;
+  --muted: #9fb2d0;
+  --accent: #4fc7ff;
+  --accent-strong: #00a6ff;
+  --success: #6df1b2;
+  --warning: #ffd75a;
+  --danger: #ff7b8f;
+  --radius: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top left, rgba(79, 199, 255, 0.2), transparent 22%),
+    linear-gradient(180deg, #060b16 0%, #08112a 45%, #101b32 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.dashboardPage {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 3.5vw, 3.8rem);
+  line-height: 1.02;
+}
+
+.pageIntro {
+  margin: 12px 0 0;
+  max-width: 700px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.statusChip {
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(76, 199, 255, 0.12);
+  color: var(--accent);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.statusChip.live {
+  background: rgba(109, 241, 178, 0.14);
+  color: var(--success);
+}
+
+.toastMessage {
+  margin-bottom: 24px;
+  padding: 18px 22px;
+  background: rgba(76, 199, 255, 0.12);
+  border: 1px solid rgba(76, 199, 255, 0.22);
+  border-radius: 22px;
+  color: var(--text);
+}
+
+.heroCard,
+.compactCard,
+.engineCard,
+.passengersCard,
+.apisCard,
+.trackingCard,
+.adminCard {
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.18);
+}
+
+.heroCard {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.mapPanel {
+  display: grid;
+  gap: 20px;
+}
+
+.mapHeader,
+.routeHeader,
+.cardTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.mapLabel,
+.sectionLabel {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.mapHeader h2,
+.routeHeader h2,
+.cardTitle {
+  margin: 0;
+}
+
+.mapHeader h2 {
+  font-size: 1.45rem;
+}
+
+.iconButton,
+.circleButton,
+.textButton,
+.primaryButton,
+.secondaryButton {
+  border: none;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iconButton {
+  padding: 12px 18px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.circleButton {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+.circleButton.arrow {
+  background: linear-gradient(135deg, #60d6ff, #00a8ff);
+  color: #061020;
+}
+
+.textButton {
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.primaryButton,
+.secondaryButton {
+  width: 100%;
+  padding: 14px 20px;
+  margin-top: 12px;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, #60d6ff, #00a8ff);
+  color: #061020;
+}
+
+.secondaryButton {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.mapPreview {
+  position: relative;
+  min-height: 320px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(7, 14, 36, 0.96), rgba(15, 26, 54, 0.9));
+}
+
+.mapOverlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.08), transparent 16%),
+    radial-gradient(circle at 80% 40%, rgba(96, 214, 255, 0.08), transparent 12%);
+}
+
+.routePath {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 22%;
+  bottom: 16%;
+  border-radius: 50px;
+  background: linear-gradient(90deg, rgba(96, 214, 255, 0.9), rgba(0, 168, 255, 0.3));
+  filter: blur(2px);
+}
+
+.routePath::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, rgba(96, 214, 255, 0.9), rgba(0, 168, 255, 0.45));
+}
+
+.routePoint {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #061020;
+  font-weight: 700;
+  background: #60d6ff;
+  box-shadow: 0 18px 35px rgba(0, 168, 255, 0.2);
+}
+
+.startPoint {
+  left: 16%;
+  top: 30%;
+}
+
+.endPoint {
+  right: 16%;
+  bottom: 28%;
+}
+
+.mapActions {
+  display: flex;
+  gap: 14px;
+}
+
+.routeCard {
+  display: grid;
+  gap: 20px;
+}
+
+.routeStops {
+  display: grid;
+  gap: 16px;
+}
+
+.routeStop {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-top: 6px;
+}
+
+.dot.blue {
+  background: #60d6ff;
+}
+
+.dot.purple {
+  background: #c09cff;
+}
+
+.routeStop strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1rem;
+}
+
+.routeStats {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.routeStat {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.routeStat strong {
+  display: block;
+  font-size: 1.35rem;
+}
+
+.routeStat span {
+  color: var(--muted);
+}
+
+.gridColumns {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.twoColumns {
+  grid-template-columns: 1fr 1fr;
+}
+
+.workflowGrid {
+  display: grid;
+  gap: 18px;
+}
+
+.workflowTile {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tileIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(96, 214, 255, 0.14);
+  font-size: 1.2rem;
+}
+
+.engineSteps {
+  padding-left: 18px;
+  margin: 0;
+  color: var(--muted);
+  list-style: decimal inside;
+  display: grid;
+  gap: 14px;
+}
+
+.passengersCard .passengerList,
+.apisCard .apiBadgeGrid,
+.trackingCard .trackingFeatureGrid {
+  display: grid;
+  gap: 14px;
+}
+
+.cardTitle,
+.cardTitleRow h2 {
+  margin: 0;
+}
+
+.passengerRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.passengerMeta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(96, 214, 255, 0.16);
+  color: #eaf4ff;
+  font-weight: 700;
+}
+
+.passengerRow strong {
+  display: block;
+}
+
+.passengerRow span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.statusBadge {
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.statusBadge.confirmed {
+  background: rgba(109, 241, 178, 0.16);
+  color: #b5ffdf;
+}
+
+.statusBadge.waiting {
+  background: rgba(255, 183, 108, 0.16);
+  color: #ffd67a;
+}
+
+.apiBadgeGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.apiBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border-radius: 18px;
+  padding: 0 16px;
+  font-weight: 700;
+}
+
+.apiBadge.blue { background: rgba(96, 214, 255, 0.14); color: #96e5ff; }
+.apiBadge.green { background: rgba(93, 232, 176, 0.14); color: #b5ffd5; }
+.apiBadge.yellow { background: rgba(255, 199, 96, 0.14); color: #ffe5a7; }
+.apiBadge.red { background: rgba(255, 123, 138, 0.14); color: #ffb2c3; }
+.apiBadge.purple { background: rgba(192, 156, 255, 0.14); color: #d8c8ff; }
+.apiBadge.teal { background: rgba(102, 218, 255, 0.12); color: #c4f2ff; }
+
+.trackingStatusRow {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.statusPoint {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.statusPoint.online {
+  background: var(--success);
+}
+
+.trackingFeatureGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 20px;
+}
+
+.featureTile {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.adminCard {
+  display: grid;
+  gap: 20px;
+}
+
+.assignRow {
+  display: grid;
+  gap: 12px;
+}
+
+.callToActionRow {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.startRouteButton {
+  max-width: 320px;
+}
+
+@media (max-width: 1000px) {
+  .heroCard,
+  .twoColumns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pageHeader {
+    flex-direction: column;
+  }
+
+  .gridColumns,
+  .routeStats {
+    grid-template-columns: 1fr;
+  }
+}
